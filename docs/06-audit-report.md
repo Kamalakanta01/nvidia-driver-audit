@@ -416,3 +416,11 @@ Two facts fall out of the build, both new to the docs:
   (`0xae4180` = size 120 / count 999; `0xae3e70` = type 3, 186 KB region descriptor), and the
   "24 exports sharing one body" was a **null pointer slot** (alias/deprecated family) — doc 19's 742
   body count is superseded. Doc 06 §6: 32 ✅ / 0 ⚠️.
+- **Round 24 additions (this pass):** new `docs/31-windows-compiler-tag-dispatch.md` — the doc
+  25/26 gap closed and a walk bug corrected (the 1,441-insn walk lacked a `ret` break). The Windows
+  `nvgpucomp64.nvGetCompilerInterface` (RVA 0x165b50) is a 6-insn prologue + the **same nine-tag
+  ASCII dispatch** as Linux (doc 13), with the ninth service being **`DXILCOMP`** on Windows vs
+  `RTCORECP` on Linux. **New cross-component finding: the build-id constants
+  `0xa176356e79adb75` / `0xabb785a8dec55990` / `0xebebd8da95f2c2c8` / `0x700e176c97b7652a` appear
+  both here and in `nvcuda64`'s terminal emitter (docs 22/27)** — the compiler and the CUDA driver
+  are version-locked to a common build id. Doc 06 §6: 32 ✅ / 0 ⚠️.
