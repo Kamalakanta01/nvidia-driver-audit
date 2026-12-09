@@ -370,3 +370,11 @@ Two facts fall out of the build, both new to the docs:
   helpers; **glcore**'s 26 exports are mostly `.bss` per-object state plus **`vk_optimusGetDeviceProcAddr`
   / `vk_optimusGetInstanceProcAddr` — the Vulkan-Optimus bridge** (the MUX-less offload seam on this
   laptop). Note: `nvml.dll` here is ARM64, not x64. Doc 06 §6: 31 ✅ / 0 ⚠️.
+- **Round 18 additions (this pass):** new `docs/25-umd-family-inventory.md` — the remaining UMD
+  families inventoried with **new architecture facts**: the Windows ARM64 package ships a **32-bit
+  (WOW64) user-mode stack** (`nvcuda32` 713 exports, `nvwgf2um.dll`/`nvd3dum.dll`/`nvgpucomp32.dll`);
+  `nvcuda32` censused (median 640 B, 149,221 insns) and its largest bodies decompiled — giving a
+  **third independent build with the same architecture** (version gate `0x321cba00` → per-export
+  `.data` impl pointer → shared error path). The RVA-gap census is recorded as **invalid** for
+  sparse-export files (`nvwgf2um` median gap 638 KB, `nvgpucomp64` 110 MB span), so those families
+  remain API-surface level by method, not by omission. Doc 06 §6: 32 ✅ / 0 ⚠️.
