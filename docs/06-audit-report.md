@@ -402,3 +402,9 @@ Two facts fall out of the build, both new to the docs:
   (`driverVersion >= DP.DlssDD`), **Optimus detection** (`getOptimusStatus` → `IsOptimus`,
   `getIsLaptopSystem`), the **NVCPL D3D performance enum**, and GFN streaming
   (cloudmatchbeta endpoint + embedded key). Doc 06 §6: 32 ✅ / 0 ⚠️.
+- **Round 22 additions (this pass):** new `docs/29-webpack-chunk-structure-corrected.md` — Node 22
+  parse of the two mega-chunks: `496` is **one 647 KB lazy module** (id 74496) whose ~107 nested
+  entries are **vendored libs** (lodash, regenerator-runtime, DOM event polyfills — no NVIDIA code),
+  and `531` is a **runtime require-factory** whose module map isn't in the file. The "~7,489 modules"
+  figure from docs 22/28 is retired as a regex artifact; NvApp's own logic is `main`'s 1,056 modules
+  (semantically mapped in doc 28) plus the 13 small lazy chunks. Doc 06 §6: 32 ✅ / 0 ⚠️.
