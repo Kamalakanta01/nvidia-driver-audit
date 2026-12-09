@@ -455,3 +455,12 @@ Two facts fall out of the build, both new to the docs:
   `R5ProRTMPSharedObjectHandler`, `PlaybackAudioEncoder={OPUS}`, `PlaybackVideoEncoder={VP8}`),
   i.e. the app's **broadcast/streaming** half. Zero NVIDIA code; the only URL is a red5pro.com docs
   link. Doc 29's "1,369 modules / runtime-supplied map" retracted. Doc 06 §6: 32 ✅ / 0 ⚠️.
+- **Round 29 additions (this pass):** new `docs/36-nvapi-thunk-and-umd-entries-full-depth.md` —
+  closes doc 25/26's "entry interiors beyond bounded depth" for the two entries with real dispatch.
+  **`OpenAdapter12` is 21 instructions** (doc 26's "9 calls" was the walk overshooting the `ret`),
+  and **`NVAPI_Thunk` is 294 instructions**: a validator + **3 inline method ids (`0x84`, `0xfe`,
+  `0x186`)** + 8 indirect calls. Id `0x84` is a **resource release / free-list pop** (indexed
+  per-adapter resource via global `0x596b6e0`, chunk layout `-0x10` size / `-8` next, `str xzr` to
+  pop); `0xfe` adds a `[x19,#0x30]` field; `0x186` is the guarded object-method dispatch; reject =
+  status 4. **Cross-checked in the x86 build**: `nvwgf2um.NVAPI_Thunk` uses `sub eax,0x84 / 0x7a /
+  0x88` — the same id family, range-dispatched. Doc 06 §6: 32 ✅ / 0 ⚠️.
