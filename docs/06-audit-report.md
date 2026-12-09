@@ -424,3 +424,10 @@ Two facts fall out of the build, both new to the docs:
   `0xa176356e79adb75` / `0xabb785a8dec55990` / `0xebebd8da95f2c2c8` / `0x700e176c97b7652a` appear
   both here and in `nvcuda64`'s terminal emitter (docs 22/27)** — the compiler and the CUDA driver
   are version-locked to a common build id. Doc 06 §6: 32 ✅ / 0 ⚠️.
+- **Round 25 additions (this pass):** new `docs/32-export-pointer-census-corrected.md` — **supersedes
+  docs 19/30**: the resolver missed an `add x8,x8,#0x220` between `adrp` and `ldr`, so 396 exports'
+  pointer slots were read from the wrong base. Corrected census: **767/767 exports → 767 distinct
+  `.text` bodies** (sharing histogram `{1:767}` — no sharing), one contiguous slot region
+  `0xae4228..0xae5d80`, **0 null pointers and 0 non-`.text` pointers**. Doc 19/30's "24 shared
+  bodies", "2 descriptor exports" and "742 bodies" were all artifacts of that bug. Doc 06 §6: 32 ✅ /
+  0 ⚠️.
