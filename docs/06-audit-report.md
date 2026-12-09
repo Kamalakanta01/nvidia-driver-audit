@@ -352,3 +352,11 @@ Two facts fall out of the build, both new to the docs:
   graph: 31 bundles / 15.9 MB / **~7,489 module definitions / 25 chunks**, chunk `496` = 4,354 modules
   (vendor mega-chunk), app logic in the small lazy chunks — the graph behind doc 18's API-boundary
   conclusion. Doc 06 §6: 31 ✅ / 0 ⚠️.
+- **Round 16 additions (this pass):** new `docs/23-terminal-region-is-error-emitter.md` — the terminal
+  region's caller context derived by xref/argument analysis: `FUN_000000c8` (1,208 B) has exactly one
+  caller (`FUN_00000040`, args passed through), which has **4,238 direct `bl` sites**, 154/156 sampled
+  passing the static globals `x0 = "CUDA"` and `x2 = "Requested stack size exceeds limit\n"` under a
+  512 KB stack-size check. **This re-labels the whole block as the CUDA diagnostic formatter, not a
+  command dispatcher** (correcting docs 20–22's framing), and resolves doc 21 §3's "9 runtime calls" to
+  the closest static form: 2 slot values → `0x2c89f0` (96 insns) / `0x2c8c20` (26 insns), 1 flag word,
+  9 interface calls whose arguments are now statically known. Doc 06 §6: 31 ✅ / 0 ⚠️.
