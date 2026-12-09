@@ -392,3 +392,13 @@ Two facts fall out of the build, both new to the docs:
   79 call sites with **no eight-byte `movabs` tag dispatch** — the Windows compiler's entry is *not*
   the Linux nine-tag dispatcher (doc 13); the `.text` region at 0x6df000 holds AArch64 stubs.
   Doc 06 §6: 32 ✅ / 0 ⚠️.
+- **Round 21 additions (this pass):** new `docs/28-nvapp-module-semantics.md` — NvApp's modules
+  semantically mapped (regex-aware walker; **1,099 module bodies** parsed, superseding doc 22's
+  ~7,489 estimate). The **native bridge is identified**: JS marshals
+  `{system:"CrimsonNative", module:"ShareServer", method:"SetCaptureSupported"/"RegisterHotkeyNotifications"}`
+  IPC records to the 13 MB ShareServer DLL (doc 11); plus named GPU services
+  (`HardwareInformationService`, `cudaGpuUtilService`, `gpuEnumService`, `PerfMonPersistedData`,
+  `aidvcSupport`), **driver-version gating for DLSS/FG**
+  (`driverVersion >= DP.DlssDD`), **Optimus detection** (`getOptimusStatus` → `IsOptimus`,
+  `getIsLaptopSystem`), the **NVCPL D3D performance enum**, and GFN streaming
+  (cloudmatchbeta endpoint + embedded key). Doc 06 §6: 32 ✅ / 0 ⚠️.
