@@ -431,3 +431,10 @@ Two facts fall out of the build, both new to the docs:
   `0xae4228..0xae5d80`, **0 null pointers and 0 non-`.text` pointers**. Doc 19/30's "24 shared
   bodies", "2 descriptor exports" and "742 bodies" were all artifacts of that bug. Doc 06 §6: 32 ✅ /
   0 ⚠️.
+- **Round 26 additions (this pass):** new `docs/33-diskcache-blocks-walked.md` — the doc 25/26
+  opaque-block item closed. `nvwgf2umax.getDiskCacheFunctionTable`'s block @`0x5a38920` is
+  **high-entropy (6.97/8) and the accessor is dead** (0 pointers, 0 adrp refs, 0 call sites). The
+  same export exists in **six** DLLs (`nvwgf2um*`, `nvd3d12sc*`) and is imported by none — an
+  internal-family compatibility surface. The D3D12 compiler's copy (`nvd3d12sc`, RVA `0xaaac0` →
+  `0x1831ed8`) is **structured**: a table of ~128+ 16-bit tokens with a constant `0x32` high byte
+  (entropy 3.64). Doc 06 §6: 32 ✅ / 0 ⚠️.
