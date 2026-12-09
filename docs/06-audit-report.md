@@ -408,3 +408,11 @@ Two facts fall out of the build, both new to the docs:
   and `531` is a **runtime require-factory** whose module map isn't in the file. The "~7,489 modules"
   figure from docs 22/28 is retired as a regex artifact; NvApp's own logic is `main`'s 1,056 modules
   (semantically mapped in doc 28) plus the 13 small lazy chunks. Doc 06 §6: 32 ✅ / 0 ⚠️.
+- **Round 23 additions (this pass):** new `docs/30-all-767-export-pointers-resolved.md` — doc 19 §3
+  closed. The per-export implementation table occupies **two `.data` pages**: `0xae4000` (765 exports)
+  and `0xae5000` (the 2 stragglers, both GL interop: `cuGraphicsUnmapResources_ptsz` → `0x35feb0`,
+  `cuGLMapBufferObjectAsync_v2_ptsz` → `0x3a5f78`), giving **767/767 exports resolved** and 739
+  distinct bodies (737 + 2). The two ".data implementation addresses" are **descriptors**
+  (`0xae4180` = size 120 / count 999; `0xae3e70` = type 3, 186 KB region descriptor), and the
+  "24 exports sharing one body" was a **null pointer slot** (alias/deprecated family) — doc 19's 742
+  body count is superseded. Doc 06 §6: 32 ✅ / 0 ⚠️.
