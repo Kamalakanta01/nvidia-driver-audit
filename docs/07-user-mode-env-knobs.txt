@@ -1,0 +1,177 @@
+# Verified environment-variable knobs in the closed user-mode stack of 620.85.02
+# Method: strings -a <lib> | grep -oE '^(__GL_|__NV_|NVIDIA_|__EGL_|__VK_)[A-Z0-9_]+' | sort -u
+# Cross-checked against html/openglenvvariables.html (NVIDIA's own documented list)
+# Generated 2026-12-09. Legend: [D]=documented in that html, [U]=present in binaries but NOT documented.
+#
+## libnvidia-glcore.so.620.85.02
+  [D] __GL_ALLOW_FXAA_USAGE
+  [D] __GL_ALLOW_UNOFFICIAL_PROTOCOL
+  [U] __GL_ALWAYS_HANDLE_FORK
+  [U] __GL_APPLICATION_PROFILE
+  [U] __GL_APPLICATION_PROFILE_LOG
+  [U] __GL_ATFORK_MODE
+  [U] __GL_CONSTANT_FRAME_RATE_HINT
+  [U] __GL_DEBUGGER
+  [U] __GL_DEBUG_BYPASS_ASSERT
+  [U] __GL_DEBUG_LEVEL
+  [U] __GL_DEBUG_MASK
+  [U] __GL_DEBUG_OPTIONS
+  [U] __GL_DISALLOW_SOFTWARE_FALLBACK
+  [U] __GL_DOOM3
+  [U] __GL_EVENT_LOGFILE
+  [U] __GL_EVENT_LOGLEVEL
+  [U] __GL_EXPERT_DETAIL_LEVEL
+  [U] __GL_EXPERT_OUTPUT_MASK
+  [U] __GL_EXPERT_REPORT_MASK
+  [U] __GL_FIX_VIEWPERF2020_BUFFER_NAME_BUG
+  [U] __GL_FLUSH_CONTROL
+  [U] __GL_FORCE_DIRECT
+  [U] __GL_FORCE_INDIRECT
+  [D] __GL_FSAA_MODE
+  [U] __GL_GSYNC_ALLOWED
+  [D] __GL_HEAP_ALLOC_LIMIT
+  [D] __GL_IGNORE_GLSL_EXT_REQS
+  [D] __GL_LOG_MAX_ANISO
+  [U] __GL_MAYA_OPTIMIZE
+  [U] __GL_NO_DSO_FINALIZER
+  [U] __GL_RELEASE_TEX_IMAGE_ERROR
+  [D] __GL_SELINUX_BOOLEANS
+  [D] __GL_SHADER_DISK_CACHE
+  [U] __GL_SHADER_DISK_CACHE_APP_NAME
+  [U] __GL_SHADER_DISK_CACHE_FORMAT_COMPATIBILITY
+  [D] __GL_SHADER_DISK_CACHE_PATH
+  [U] __GL_SHADER_DISK_CACHE_READ_ONLY
+  [U] __GL_SHADER_DISK_CACHE_READ_ONLY_APP_NAME
+  [D] __GL_SHADER_DISK_CACHE_SIZE
+  [U] __GL_SHADER_DISK_CACHE_SKIP_CLEANUP
+  [U] __GL_SHADER_PORTABILITY_WARNINGS
+  [U] __GL_SHARPEN_ALLOW
+  [D] __GL_SHARPEN_ENABLE
+  [D] __GL_SHARPEN_IGNORE_FILM_GRAIN
+  [U] __GL_SHARPEN_INDICATOR_ENABLE
+  [D] __GL_SHARPEN_VALUE
+  [D] __GL_SHOW_GRAPHICS_OSD
+  [U] __GL_SINGLE_THREADED
+  [D] __GL_SORT_FBCONFIGS
+  [U] __GL_SW_RENDERER
+  [D] __GL_SYNC_DISPLAY_DEVICE
+  [D] __GL_SYNC_TO_VBLANK
+  [U] __GL_TEX_MEMORY_SPACE_ENABLES
+  [D] __GL_THREADED_OPTIMIZATIONS
+  [D] __GL_VRR_ALLOWED
+  [D] __GL_WRITE_TEXT_SECTION
+  [D] __GL_YIELD
+  [U] __NV_DEBUG_ASSERT_DUMP_PATH
+  [U] __NV_DISABLE_EXPLICIT_SYNC
+  [U] __NV_PRIME_RENDER_OFFLOAD
+  [U] __VK_DIRECT_GSYNC_ALLOWED
+  [U] __VK_DIRECT_GSYNC_COMPATIBLE_ALLOWED
+  [U] __VK_ENABLE_DEVICE_GROUPS
+  [U] __VK_LAYER_NV_
+## libnvidia-eglcore.so.620.85.02
+  [D] __GL_ALLOW_FXAA_USAGE
+  [D] __GL_ALLOW_UNOFFICIAL_PROTOCOL
+  [U] __GL_ALWAYS_HANDLE_FORK
+  [U] __GL_APPLICATION_PROFILE
+  [U] __GL_APPLICATION_PROFILE_LOG
+  [U] __GL_ATFORK_MODE
+  [U] __GL_CONSTANT_FRAME_RATE_HINT
+  [U] __GL_DEBUGGER
+  [U] __GL_DEBUG_BYPASS_ASSERT
+  [U] __GL_DEBUG_FILENAME
+  [U] __GL_DEBUG_LEVEL
+  [U] __GL_DEBUG_MASK
+  [U] __GL_DEBUG_OPTIONS
+  [U] __GL_DISALLOW_SOFTWARE_FALLBACK
+  [U] __GL_DOOM3
+  [U] __GL_EVENT_LOGFILE
+  [U] __GL_EVENT_LOGLEVEL
+  [U] __GL_EXPERT_DETAIL_LEVEL
+  [U] __GL_EXPERT_OUTPUT_MASK
+  [U] __GL_EXPERT_REPORT_MASK
+  [U] __GL_FIX_VIEWPERF2020_BUFFER_NAME_BUG
+  [U] __GL_FLUSH_CONTROL
+  [U] __GL_FORCE_DIRECT
+  [U] __GL_FORCE_INDIRECT
+  [D] __GL_FSAA_MODE
+  [U] __GL_GSYNC_ALLOWED
+  [D] __GL_IGNORE_GLSL_EXT_REQS
+  [D] __GL_LOG_MAX_ANISO
+  [U] __GL_MAYA_OPTIMIZE
+  [U] __GL_NO_DSO_FINALIZER
+  [U] __GL_RELEASE_TEX_IMAGE_ERROR
+  [D] __GL_SELINUX_BOOLEANS
+  [D] __GL_SHADER_DISK_CACHE
+  [U] __GL_SHADER_DISK_CACHE_APP_NAME
+  [U] __GL_SHADER_DISK_CACHE_FORMAT_COMPATIBILITY
+  [D] __GL_SHADER_DISK_CACHE_PATH
+  [U] __GL_SHADER_DISK_CACHE_READ_ONLY
+  [U] __GL_SHADER_DISK_CACHE_READ_ONLY_APP_NAME
+  [D] __GL_SHADER_DISK_CACHE_SIZE
+  [U] __GL_SHADER_DISK_CACHE_SKIP_CLEANUP
+  [U] __GL_SHADER_PORTABILITY_WARNINGS
+  [U] __GL_SHARPEN_ALLOW
+  [D] __GL_SHARPEN_ENABLE
+  [D] __GL_SHARPEN_IGNORE_FILM_GRAIN
+  [U] __GL_SHARPEN_INDICATOR_ENABLE
+  [D] __GL_SHARPEN_VALUE
+  [D] __GL_SHOW_GRAPHICS_OSD
+  [U] __GL_SINGLE_THREADED
+  [D] __GL_SORT_FBCONFIGS
+  [U] __GL_SW_RENDERER
+  [D] __GL_SYNC_DISPLAY_DEVICE
+  [D] __GL_SYNC_TO_VBLANK
+  [U] __GL_TEX_MEMORY_SPACE_ENABLES
+  [D] __GL_THREADED_OPTIMIZATIONS
+  [D] __GL_VRR_ALLOWED
+  [D] __GL_WRITE_TEXT_SECTION
+  [D] __GL_YIELD
+  [U] __NV_DEBUG_ASSERT_DUMP_PATH
+  [U] __NV_DISABLE_EXPLICIT_SYNC
+  [U] __NV_PRIME_RENDER_OFFLOAD
+  [U] __VK_DIRECT_GSYNC_ALLOWED
+  [U] __VK_DIRECT_GSYNC_COMPATIBLE_ALLOWED
+  [U] __VK_ENABLE_DEVICE_GROUPS
+  [U] __VK_LAYER_NV_
+## libnvidia-glvkspirv.so.620.85.02
+## libnvidia-glsi.so.620.85.02
+  [U] __GL_APPLICATION_PROFILE
+  [U] __NV_PRIME_RENDER_OFFLOAD
+  [U] __NV_PRIME_RENDER_OFFLOAD_PROVIDER
+## libnvidia-encode.so.620.85.02
+  [U] NVIDIA_TOOLS_INJECTION_64
+## libnvidia-ngx.so.620.85.02
+  [U] __NV_SIGNED_LOAD_CHECK
+## libcuda.so.620.85.02
+
+## 2026-12-09 round 2 — remaining libs of the 620.85.02 stack
+
+Method identical (strings -a | grep -oE '^(__GL_|__NV_|NVIDIA_|__EGL_|__VK_)[A-Z0-9_]+' | sort -u).
+
+### libs WITH knobs (completed the inventory)
+  libGLX_nvidia.so.620.85.02            1,216,064 B   __NV_PRIME_RENDER_OFFLOAD __NV_PRIME_RENDER_OFFLOAD_PROVIDER
+  libEGL_nvidia.so.620.85.02            1,189,840 B   __EGL_EXTERNAL_PLATFORM_CONFIG_DIRS __EGL_EXTERNAL_PLATFORM_CONFIG_FILENAMES __GL_SYNC_TO_VBLANK
+
+  New, perf-relevant: __NV_PRIME_RENDER_OFFLOAD_PROVIDER (choose WHICH NVIDIA GPU serves offload — relevant
+  on a machine with both a dGPU and an iGPU) and the two __EGL_EXTERNAL_PLATFORM_CONFIG_* knobs (select the
+  EGL device/platform — the Wayland/GBM counterpart of the offload choice).
+
+### libs WITHOUT knobs (negative result, verified by the same strings sweep)
+  libnvidia-ml.so.620.85.02               3,003,600 B   (NVML — no env knobs)
+  libnvidia-rtcore.so.620.85.02           37,159,136 B   (ray-tracing cores lib — none)
+  libnvidia-cfg.so.620.85.02                 426,944 B
+  libnvidia-tls.so.620.85.02                  18,632 B
+  libnvidia-opticalflow.so.620.85.02          67,720 B
+  libnvidia-fbc.so.620.85.02                 360,240 B
+  libnvidia-present.so.620.85.02            6,175,592 B
+  libnvidia-gpucomp.so.620.85.02         129,849,008 B   (shader compiler — none; its __CUDA_* strings are
+                                                          compiler PREDEFINED MACROS: FTZ, ARCH, TILEIR_CALLBACKS)
+  libnvidia-nvvm.so.620.85.02            78,367,304 B    (NVVM IR — only predefined macros: __NV_64_BIT_POINTERS,
+                                                          __NV_CL_C_VERSION_*, __CUDA_ARCH…, none are env knobs)
+  libnvidia-ptxjitcompiler.so.620.85.02    41,767,608 B   (PTX JIT — none)
+
+Total surveyed: 17 closed user-mode libraries. Env knobs exist only in glcore, eglcore, GLX_nvidia,
+EGL_nvidia, glsi, ngx and encode (the last two carry only the signature/tools-injection checks
+`NVIDIA_TOOLS_INJECTION_64` and `__NV_SIGNED_LOAD_CHECK`); libcuda.so (101 MB, 608 `cu*` exports) has
+**none** — CUDA tuning goes through API attributes (cuFuncSetAttribute etc.), not env vars. So
+`03-optimization-opportunities.md` Tier 0 is the complete env-knobs surface for this stack, not a sample.

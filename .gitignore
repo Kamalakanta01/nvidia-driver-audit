@@ -1,0 +1,17 @@
+# --- Not redistributable / not repo material ---
+# The three original installer archives are NVIDIA-copyrighted binaries
+# (2.9 GB). They stay on disk for analysis but are never committed.
+*.exe
+*.run
+*.zip
+
+# --- Machine-local tooling ---
+tools/pyenv/
+tools/rea-tmp/
+tools/ghidra_12.1.4_PUBLIC
+# NVIDIA's own source tree (clone it yourself from github.com/NVIDIA/open-gpu-kernel-modules)
+tools/src-595.112.07/
+
+# --- Editor/OS noise ---
+.DS_Store
+*.swp
