@@ -464,3 +464,12 @@ Two facts fall out of the build, both new to the docs:
   pop); `0xfe` adds a `[x19,#0x30]` field; `0x186` is the guarded object-method dispatch; reject =
   status 4. **Cross-checked in the x86 build**: `nvwgf2um.NVAPI_Thunk` uses `sub eax,0x84 / 0x7a /
   0x88` — the same id family, range-dispatched. Doc 06 §6: 32 ✅ / 0 ⚠️.
+- **Round 30 additions (this pass):** new `docs/37-nvd3dum-family-walked.md` — closes doc 25 §3's
+  last line ("no `nvd3dum*` bodies walked beyond entry points"). Both builds export the same three
+  entry points. **`SetDependencyInfo` is fully resolved**: a plain 36-byte (x86) / 32-byte (ARM64
+  NEON) struct copy into fixed `.data` globals. **`QueryOglResource` validates a `"NVDA"`-magic
+  struct** — `mov w10,#0x4441; movk w10,#0x4e56,lsl #16` ⇒ `0x4e564441`, then word@+6 == 1,
+  dword@+8 == 36 (struct size), dwords @+0xc/+0x10 != 0, else return 0 — identical in both builds:
+  the **D3D↔OpenGL interop query**. **`OpenAdapter` is DDI version negotiation**: version dword
+  `<< 8` vs `0x900`, then **substitutes interface version `0x902`** before calling the constructor
+  (`0x1819799a0` ARM64); the x86 form adds a `/GS` stack cookie. Doc 06 §6: 32 ✅ / 0 ⚠️.
