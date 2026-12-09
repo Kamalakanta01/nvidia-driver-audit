@@ -344,3 +344,11 @@ Two facts fall out of the build, both new to the docs:
   "14 % udf ⇒ undecodable"** (capstone was disassembling data-in-code). All 12 indirect calls sit in
   one 1,208-byte dispatcher; 2 slot values resolve to real bodies (`0x2c89f0` 96 insns, `0x2c8c20`
   26 insns), 1 to a flag word, 9 depend on the caller-supplied interface object. Doc 06 §6: 31 ✅ / 0 ⚠️.
+- **Round 15 additions (this pass):** new `docs/22-br-provenance-and-nvapp-chunk-graph.md` — (a) all 12
+  terminal indirect calls now have per-call register provenance from Ghidra's decode: **6 global-slot
+  loads** (2 slots → `0x2c89f0` 96-insn, `0x2c8c20` 26-insn; `[x8,#0x10]` is a flag word) and **6
+  caller-argument calls** (`mov x20,x0`; `ldr x11,[x25]`) that are execution-only by construction —
+  correcting doc 21's coarse "2 of 12 / 9 runtime" count into the per-call form; (b) NvApp's module
+  graph: 31 bundles / 15.9 MB / **~7,489 module definitions / 25 chunks**, chunk `496` = 4,354 modules
+  (vendor mega-chunk), app logic in the small lazy chunks — the graph behind doc 18's API-boundary
+  conclusion. Doc 06 §6: 31 ✅ / 0 ⚠️.
