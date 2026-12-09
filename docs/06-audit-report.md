@@ -378,3 +378,8 @@ Two facts fall out of the build, both new to the docs:
   `.data` impl pointer → shared error path). The RVA-gap census is recorded as **invalid** for
   sparse-export files (`nvwgf2um` median gap 638 KB, `nvgpucomp64` 110 MB span), so those families
   remain API-surface level by method, not by omission. Doc 06 §6: 32 ✅ / 0 ⚠️.
+- **Round 19 additions (this pass):** new `docs/26-sparse-family-entry-walk.md` — the doc-25 §3 gap
+  closed: all 9 `nvwgf2umax.dll` entry points and `nvgpucomp64.dll`'s `nvGetCompilerInterface` walked to
+  bounded depth (call sets, method-id switches, two fully resolved). **`getDiskCacheFunctionTable` is a
+  4-instruction accessor returning an opaque `.data` block @`0x5a38920`** (no pointers, no strings); the
+  Windows compiler's tag dispatch is deeper than its first 300 instructions. Doc 06 §6: 32 ✅ / 0 ⚠️.
