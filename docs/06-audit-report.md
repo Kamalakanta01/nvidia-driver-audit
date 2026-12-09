@@ -448,3 +448,10 @@ Two facts fall out of the build, both new to the docs:
   `0x68a078` run. The accessor `0x66e048` is `&table[i]` (`.data 0xae20c0`, 0x58-byte records);
   records 1/2 are sparse descriptors `{0, 0, ABI word 0x2002, id}` — the "runtime object" reading was
   a wrapper artifact. Doc 06 §6: 32 ✅ / 0 ⚠️.
+- **Round 28 additions (this pass):** new `docs/35-chunk-531-enumerated.md` — closes doc 29 §3.
+  Chunk 531's module map **is** in the file (the factory is invoked inline with a literal array):
+  **215 modules**, 240,186 bytes, 1,734 strings — and it's the **Red5 Pro WebRTC/RTMP SDK**
+  (`name:"red5pro-sdk"`, `WebRTC.MediaStream.Available`, `SharedObject.*` events,
+  `R5ProRTMPSharedObjectHandler`, `PlaybackAudioEncoder={OPUS}`, `PlaybackVideoEncoder={VP8}`),
+  i.e. the app's **broadcast/streaming** half. Zero NVIDIA code; the only URL is a red5pro.com docs
+  link. Doc 29's "1,369 modules / runtime-supplied map" retracted. Doc 06 §6: 32 ✅ / 0 ⚠️.
