@@ -438,3 +438,13 @@ Two facts fall out of the build, both new to the docs:
   internal-family compatibility surface. The D3D12 compiler's copy (`nvd3d12sc`, RVA `0xaaac0` →
   `0x1831ed8`) is **structured**: a table of ~128+ 16-bit tokens with a constant `0x32` high byte
   (entropy 3.64). Doc 06 §6: 32 ✅ / 0 ⚠️.
+- **Round 27 additions (this pass):** new `docs/34-terminal-indirect-calls-resolved.md` — closes
+  docs 22/23/27's "9 of 12 terminal indirect calls unresolved". Resolving from the **original ARM64
+  PE** (not the synthetic ELF wrapper doc 27 used) gives **12 call sites → 3 distinct targets**:
+  `x20` always `.data 0x6e6010` → **`0x6293c8` (a literal `ret` — the no-op slot, 6 of 12 sites)**,
+  and `x11` → `.data 0xae3b38` → **`0x2c89f0`** (96 insns, varargs form) or `.data 0xae3b48` →
+  **`0x2c8c20`** (26 insns). Both real bodies are one **handle-validated dispatch routine**: the
+  caller's handle must equal `&svcTable[1]` or `&svcTable[2]`, then workers `0x629dac`/`0x629e04`/
+  `0x68a078` run. The accessor `0x66e048` is `&table[i]` (`.data 0xae20c0`, 0x58-byte records);
+  records 1/2 are sparse descriptors `{0, 0, ABI word 0x2002, id}` — the "runtime object" reading was
+  a wrapper artifact. Doc 06 §6: 32 ✅ / 0 ⚠️.
