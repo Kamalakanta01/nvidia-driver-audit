@@ -383,3 +383,12 @@ Two facts fall out of the build, both new to the docs:
   bounded depth (call sets, method-id switches, two fully resolved). **`getDiskCacheFunctionTable` is a
   4-instruction accessor returning an opaque `.data` block @`0x5a38920`** (no pointers, no strings); the
   Windows compiler's tag dispatch is deeper than its first 300 instructions. Doc 06 §6: 32 ✅ / 0 ⚠️.
+- **Round 20 additions (this pass):** new `docs/27-terminal-static-resolution.md` — the terminal
+  region's indirect calls are **resolved as far as statically possible**: after recovering the
+  wrapper→original mapping (wrapper + 0x23b000), `ldr x0,[x27,#0x4d8]` resolves to `.text 0x6df4d8`
+  whose 8 bytes are the literal AArch64 instruction `d65f03c0` = **`ret`** (a no-op slot), on top of
+  the two real functions (`0x2c89f0`, `0x2c8c20`). Only the runtime-context-object slots remain
+  (execution-only by construction). Also: `nvgpucomp64.nvGetCompilerInterface` walked to 1,441 insns /
+  79 call sites with **no eight-byte `movabs` tag dispatch** — the Windows compiler's entry is *not*
+  the Linux nine-tag dispatcher (doc 13); the `.text` region at 0x6df000 holds AArch64 stubs.
+  Doc 06 §6: 32 ✅ / 0 ⚠️.
